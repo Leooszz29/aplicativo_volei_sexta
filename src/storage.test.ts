@@ -40,6 +40,16 @@ describe('persistência e backups', () => {
     expect(result.warning).toMatch(/reiniciados/)
   })
 
+  it('usa fallback seguro quando o navegador bloqueia o acesso ao LocalStorage', () => {
+    const result = loadAppData({
+      getItem: () => {
+        throw new DOMException('Storage indisponível', 'SecurityError')
+      },
+    })
+    expect(result.data).toEqual(createInitialData())
+    expect(result.warning).toMatch(/Storage indisponível/)
+  })
+
   it('migra o formato local v0 para o schema atual', () => {
     const player = createPlayer('Bia', 2, 'Geral')
     const migrated = decodeBackup(JSON.stringify({ version: 0, players: [player], teamSize: 3 }))

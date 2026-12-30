@@ -10,6 +10,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function describeError(error: unknown, fallback: string): string {
+  if (error instanceof Error && error.message) return error.message
+  if (typeof DOMException !== 'undefined' && error instanceof DOMException && error.message) return error.message
+  return fallback
+}
+
 function hasExactKeys(value: Record<string, unknown>, keys: string[]): boolean {
   return Object.keys(value).length === keys.length && keys.every((key) => Object.hasOwn(value, key))
 }
@@ -126,22 +132,22 @@ export function decodeBackup(json: string): AppData {
   return migrated.data
 }
 
-export function loadAppData(storage: Pick<Storage, 'getItem'> = localStorage): { data: AppData; warning: string | null } {
+export function loadAppData(storage?: Pick<Storage, 'getItem'>): { data: AppData; warning: string | null } {
   try {
-    const raw = storage.getItem(STORAGE_KEY)
+    const raw = (storage ?? window.localStorage).getItem(STORAGE_KEY)
     if (raw === null) return { data: createInitialData(), warning: null }
     return { data: decodeBackup(raw), warning: null }
   } catch (error) {
-    const warning = error instanceof Error ? error.message : 'Não foi possível ler os dados locais.'
+    const warning = describeError(error, 'Não foi possível ler os dados locais.')
     return { data: createInitialData(), warning: `${warning} Os dados foram reiniciados neste dispositivo.` }
   }
 }
 
-export function saveAppData(data: AppData, storage: Pick<Storage, 'setItem'> = localStorage): void {
+export function saveAppData(data: AppData, storage?: Pick<Storage, 'setItem'>): void {
   try {
-    storage.setItem(STORAGE_KEY, encodeBackup(data))
+    (storage ?? window.localStorage).setItem(STORAGE_KEY, encodeBackup(data))
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erro desconhecido'
+    const message = describeError(error, 'Erro desconhecido')
     throw new Error(`Não foi possível salvar os dados locais: ${message}`, { cause: error })
   }
 }
