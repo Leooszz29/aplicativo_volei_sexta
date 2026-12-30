@@ -1,0 +1,19 @@
+{
+  "name": "Vôlei de Sexta",
+  "short_name": "Vôlei Sexta",
+  "description": "Amizade, diversão, alegria e muitas risadas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#05070A",
+  "background_color": "#05070A",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
