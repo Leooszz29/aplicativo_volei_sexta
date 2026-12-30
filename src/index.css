@@ -22,7 +22,7 @@
 }
 
 * { box-sizing: border-box; }
-body { min-width: 320px; min-height: 100vh; margin: 0; }
+body { min-width: 0; min-height: 100vh; margin: 0; }
 button, input, select { font: inherit; }
 button { color: inherit; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
@@ -222,6 +222,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .private-badge { font-size: 0; gap: 0; }
   .private-badge svg { width: 18px; height: 18px; }
   .panel { padding: 15px; }
+  .add-player-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .name-field { grid-column: 1 / -1; }
   .draw-options { grid-template-columns: 1fr; }
   .team-grid { gap: 8px; }
   .team-card-header { padding: 12px 9px 9px; }
@@ -234,6 +236,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .score-team { padding: 10px 5px 7px; }
   .score-plus { min-height: 59px; }
   .scoreboard-controls .button { font-size: 9px; }
+}
+@media (max-width: 350px) {
+  .private-badge { display: none; }
+  .brand-lockup { gap: 8px; }
+  .brand-logo { width: 44px; height: 44px; }
+  .brand-lockup h1 { font-size: 18px; }
+  .brand-lockup .eyebrow { font-size: 8px; letter-spacing: .12em; }
+  .welcome-row { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
