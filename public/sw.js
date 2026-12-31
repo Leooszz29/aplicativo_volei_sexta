@@ -1,5 +1,10 @@
-const CACHE_NAME = 'volei-sexta-v1'
-const APP_SHELL = ['/', '/index.html', '/manifest.json', '/logo.png']
+const CACHE_NAME = 'volei-sexta-v2'
+const APP_BASE_URL = self.registration.scope
+const APP_SHELL = ['', 'index.html', 'manifest.json', 'logo.png']
+  .map((path) => new URL(path, APP_BASE_URL).href)
+const APP_SHELL_PATHS = new Set(APP_SHELL.map((url) => new URL(url).pathname))
+const APP_ASSETS_PATH = new URL('assets/', APP_BASE_URL).pathname
+const SERVICE_WORKER_PATH = new URL('sw.js', APP_BASE_URL).pathname
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -18,9 +23,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const requestUrl = new URL(event.request.url)
   if (event.request.method !== 'GET' || requestUrl.origin !== self.location.origin) return
-  const isAppAsset = requestUrl.pathname === '/'
-    || ['/index.html', '/manifest.json', '/logo.png', '/sw.js'].includes(requestUrl.pathname)
-    || requestUrl.pathname.startsWith('/assets/')
+  const isAppAsset = APP_SHELL_PATHS.has(requestUrl.pathname)
+    || requestUrl.pathname === SERVICE_WORKER_PATH
+    || requestUrl.pathname.startsWith(APP_ASSETS_PATH)
   if (!isAppAsset) return
 
   event.respondWith(

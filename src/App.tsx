@@ -290,7 +290,7 @@ function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand-lockup">
-          <img src="/logo.png" alt="Escudo Vôlei de Sexta" className="brand-logo" />
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Escudo Vôlei de Sexta" className="brand-logo" />
           <div>
             <p className="eyebrow">AMIZADE · DIVERSÃO · ALEGRIA</p>
             <h1>VÔLEI DE <span>SEXTA</span></h1>

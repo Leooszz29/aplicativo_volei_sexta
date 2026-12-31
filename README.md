@@ -42,7 +42,13 @@ git grep -n -I -E "(gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA
 
 ## GitHub
 
-O workflow `.github/workflows/ci.yml` executa lint, tipos, testes e build em pushes e pull requests. O remote `origin` deste projeto aponta para o repositório GitHub; para publicar commits futuros:
+O workflow `.github/workflows/ci.yml` executa lint, tipos, testes e build em pushes e pull requests.
+
+Para publicar no GitHub Pages, configure **Settings > Pages > Build and deployment > Source** como **GitHub Actions**. O workflow `.github/workflows/deploy-pages.yml` compila e publica `dist` a cada push na branch `main`. O site fica em:
+
+https://leooszz29.github.io/aplicativo_volei_sexta/
+
+O remote `origin` deste projeto aponta para o repositório GitHub; para publicar commits futuros:
 
 ```bash
 git push origin main
