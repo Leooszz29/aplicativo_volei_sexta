@@ -1,6 +1,6 @@
-const CACHE_NAME = 'volei-sexta-v2'
+const CACHE_NAME = 'volei-sexta-v3'
 const APP_BASE_URL = self.registration.scope
-const APP_SHELL = ['', 'index.html', 'manifest.json', 'logo.png']
+const APP_SHELL = ['', 'index.html', 'manifest.json', 'logo.png', 'logo-192.png', 'logo-512.png']
   .map((path) => new URL(path, APP_BASE_URL).href)
 const APP_SHELL_PATHS = new Set(APP_SHELL.map((url) => new URL(url).pathname))
 const APP_ASSETS_PATH = new URL('assets/', APP_BASE_URL).pathname
